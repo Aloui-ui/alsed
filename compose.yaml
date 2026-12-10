@@ -1,0 +1,15 @@
+services:
+  alsed:
+    build: .
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      ALSED_DATA_DIR: /app/data
+      ALSED_SETUP_TOKEN: ${ALSED_SETUP_TOKEN:?Set ALSED_SETUP_TOKEN in private .env}
+      ALSED_FORCE_SECURE_COOKIE: ${ALSED_FORCE_SECURE_COOKIE:-0}
+    volumes:
+      - alsed_private_data:/app/data
+    ports:
+      - "127.0.0.1:8080:8080"
+volumes:
+  alsed_private_data:
